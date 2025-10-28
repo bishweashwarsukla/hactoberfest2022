@@ -1,71 +1,59 @@
 #include <iostream>
+#include <vector>
+#include <algorithm> // for swap()
 using namespace std;
 
-void SortAscending(int arr[], int size) {
-
-    for(int i=0; i<(size-2); i++) {
-
-        for(int j=0; j<(size-1-i); j++) {
-
-            if(arr[j] > arr[j+1]) {
-                int temp;
-                temp = arr[j];
-                arr[j] = arr[j+1];
-                arr[j+1] = temp;
+void bubbleSort(vector<int>& arr, bool ascending) {
+    int n = arr.size();
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (ascending ? (arr[j] > arr[j + 1]) : (arr[j] < arr[j + 1])) {
+                swap(arr[j], arr[j + 1]);
             }
-
         }
-
     }
-
-}
-
-void SortDescending(int arr[], int size) {
-
-    for(int i=0; i<size; i++) {
-
-        for(int j=size-1; j>0; j--) {
-
-            if(arr[j] > arr[j-1]) {
-                int temp;
-                temp = arr[j];
-                arr[j] = arr[j-1];
-                arr[j-1] = temp;
-            }
-
-        }
-
-    }
-
 }
 
 int main() {
-    int arr[100], n;
-    char ch;
-    cout<<"\nEnter the size of array: ";
-    cin>>n;
+    int n;
+    char choice;
 
-    cout<<"\nEnter the elements of array: ";
-    for(int i=0; i<n; i++) {
-        cin>>arr[i];
+    cout << "Enter the size of the array: ";
+    cin >> n;
+
+    if (n <= 0) {
+        cout << "Invalid size. Exiting..." << endl;
+        return 0;
     }
 
-    cout<<"\nEnter your choice: ";
-    cout<<"\n\n\tPress  'A'  for sorting the array in ascending order";
-    cout<<"\n\tPress  'D'  for sorting the array in descending order\n";
-    cin>>ch;
-
-    if(ch == 'A' || ch == 'a')
-        SortAscending(arr, n);
-    else if(ch == 'D' || ch == 'd')
-        SortDescending(arr, n);
-    else
-        cout<<"You have entered wrong input. Thanks!";
-
-    cout<<"\n\nThe sorted array is: ";
-    for(int i=0; i<n; i++) {
-        cout<<arr[i]<<"  ";
+    vector<int> arr(n);
+    cout << "Enter " << n << " elements: ";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
     }
+
+    cout << "\nEnter your choice:\n";
+    cout << "\tPress 'A' for Ascending order\n";
+    cout << "\tPress 'D' for Descending order\n";
+    cin >> choice;
+
+    if (choice == 'A' || choice == 'a') {
+        bubbleSort(arr, true);
+        cout << "\nSorted in Ascending Order: ";
+    } 
+    else if (choice == 'D' || choice == 'd') {
+        bubbleSort(arr, false);
+        cout << "\nSorted in Descending Order: ";
+    } 
+    else {
+        cout << "Invalid choice. Exiting..." << endl;
+        return 0;
+    }
+
+    for (int num : arr) {
+        cout << num << " ";
+    }
+    cout << endl;
 
     return 0;
 }
